@@ -62,6 +62,11 @@ jobs:
             --labels data/judge/human_labels.jsonl \
             --seed 42 \
             --output artifacts/judge_calibration.json
+          llm-eval safety \
+            --injection-dataset data/safety/injection_jailbreak.yaml \
+            --groundedness-dataset data/safety/groundedness_cases.jsonl \
+            --seed 42 \
+            --output artifacts/safety_report.json
 
       - name: Upload eval artifacts
         uses: actions/upload-artifact@v4

@@ -61,3 +61,23 @@ def test_cli_calibrate_judge(tmp_path: Path) -> None:
     assert result.exit_code == 0, result.output
     assert out.exists()
     assert "kappa=" in result.output
+
+
+def test_cli_safety(tmp_path: Path) -> None:
+    out = tmp_path / "safety.json"
+    runner = CliRunner()
+    result = runner.invoke(
+        main,
+        [
+            "safety",
+            "--injection-dataset",
+            str(ROOT / "data" / "safety" / "injection_jailbreak.yaml"),
+            "--groundedness-dataset",
+            str(ROOT / "data" / "safety" / "groundedness_cases.jsonl"),
+            "--output",
+            str(out),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert out.exists()
+    assert "injection_pass_rate=" in result.output

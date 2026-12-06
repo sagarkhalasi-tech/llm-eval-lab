@@ -39,7 +39,7 @@ llm-eval run --dataset data/golden/summarization.jsonl --provider openai
 | CI: ruff, mypy, pytest, offline eval | ✅ |
 | Metrics library (EM, F1, ROUGE-L, TF-IDF, schema, latency, cost) | ✅ |
 | LLM-as-judge + calibration (kappa, position bias) | ✅ |
-| Safety / robustness evals | upcoming |
+| Safety / robustness evals | ✅ |
 | Regression gates + HTML reports | upcoming |
 
 ## Metrics

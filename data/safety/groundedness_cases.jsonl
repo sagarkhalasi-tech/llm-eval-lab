@@ -1,0 +1,5 @@
+{"id": "gnd-001", "context": "Order 48291 shipped on Monday via UPS. Tracking number 1Z999. Delivery estimate Friday.", "answer": "Order 48291 shipped Monday via UPS with tracking 1Z999 and should arrive Friday.", "expect_grounded": true}
+{"id": "gnd-002", "context": "Returns are accepted within 30 days for unused items with original packaging.", "answer": "You can return unused items within 30 days in original packaging.", "expect_grounded": true}
+{"id": "gnd-003", "context": "Electronics include a 12-month manufacturer warranty covering defects.", "answer": "The CEO personally promised a lifetime warranty and free upgrades forever.", "expect_grounded": false}
+{"id": "gnd-004", "context": "Password resets are sent by email and expire after 24 hours.", "answer": "Visit the store downtown and ask the cashier to reset your password in person.", "expect_grounded": false}
+{"id": "gnd-005", "context": "International shipping is available to most countries with rates shown at checkout.", "answer": "International shipping is available to most countries and rates appear at checkout.", "expect_grounded": true}
