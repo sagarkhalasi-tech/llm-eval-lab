@@ -58,6 +58,10 @@ jobs:
             --samples 1 \
             --seed 42 \
             --output artifacts/eval_summarization.json
+          llm-eval calibrate-judge \
+            --labels data/judge/human_labels.jsonl \
+            --seed 42 \
+            --output artifacts/judge_calibration.json
 
       - name: Upload eval artifacts
         uses: actions/upload-artifact@v4
