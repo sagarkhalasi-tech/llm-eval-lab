@@ -1,0 +1,660 @@
+{
+  "run_id": "3dd61e9a-26a4-4ad6-9504-15a5422a59c3",
+  "dataset_name": "customer_support_qa",
+  "model_name": "mock-v1",
+  "samples_per_item": 1,
+  "items": [
+    {
+      "item_id": "cs-001",
+      "task": "qa",
+      "prompt": "Customer: My order #48291 never arrived. What should I do?\nAgent:",
+      "expected": "I am sorry your order did not arrive. Please confirm the shipping address and I will open a replacement or refund request for order #48291.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "I am sorry your order did not arrive. Please confirm the shipping address and I will open a replacement or refund request for order #48291.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 25,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 1
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "shipping"
+      }
+    },
+    {
+      "item_id": "cs-002",
+      "task": "qa",
+      "prompt": "Customer: How do I reset my password?\nAgent:",
+      "expected": "Open the login page, select Forgot password, enter your email, and follow the reset link we send you.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Open the login page, select Forgot password, enter your email, and follow the reset link we send you.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 18,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 2
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "account"
+      }
+    },
+    {
+      "item_id": "cs-003",
+      "task": "qa",
+      "prompt": "Customer: Can I change my delivery address after placing an order?\nAgent:",
+      "expected": "Yes, if the order has not shipped yet. Share your order number and the new address and I will update it.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes, if the order has not shipped yet. Share your order number and the new address and I will update it.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 12,
+          "completion_tokens": 21,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 3
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "shipping"
+      }
+    },
+    {
+      "item_id": "cs-004",
+      "task": "qa",
+      "prompt": "Customer: What is your return window?\nAgent:",
+      "expected": "Most items can be returned within 30 days of delivery in unused condition with the original packaging.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Most items can be returned within 30 days of delivery in unused condition with the original packaging.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 7,
+          "completion_tokens": 17,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 4
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "returns"
+      }
+    },
+    {
+      "item_id": "cs-005",
+      "task": "qa",
+      "prompt": "Customer: My discount code SAVE20 is not working at checkout.\nAgent:",
+      "expected": "Please confirm the code is entered exactly as SAVE20 and that the cart meets any minimum purchase requirement. I can also apply a manual adjustment.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Please confirm the code is entered exactly as SAVE20 and that the cart meets any minimum purchase requirement. I can also apply a manual adjustment.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 25,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 5
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "billing"
+      }
+    },
+    {
+      "item_id": "cs-006",
+      "task": "qa",
+      "prompt": "Customer: Do you ship internationally?\nAgent:",
+      "expected": "Yes, we ship to most countries. Shipping rates and delivery estimates appear at checkout based on your destination.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes, we ship to most countries. Shipping rates and delivery estimates appear at checkout based on your destination.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 6,
+          "completion_tokens": 18,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 6
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "shipping"
+      }
+    },
+    {
+      "item_id": "cs-007",
+      "task": "qa",
+      "prompt": "Customer: I was charged twice for the same order.\nAgent:",
+      "expected": "I apologize for the duplicate charge. Please share the order number and I will refund the duplicate payment within 3-5 business days.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "I apologize for the duplicate charge. Please share the order number and I will refund the duplicate payment within 3-5 business days.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 10,
+          "completion_tokens": 23,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 7
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "billing"
+      }
+    },
+    {
+      "item_id": "cs-008",
+      "task": "qa",
+      "prompt": "Customer: How can I track my package?\nAgent:",
+      "expected": "Use the tracking link in your shipping confirmation email, or reply with your order number and I will look up the latest status.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Use the tracking link in your shipping confirmation email, or reply with your order number and I will look up the latest status.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 23,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 8
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "shipping"
+      }
+    },
+    {
+      "item_id": "cs-009",
+      "task": "qa",
+      "prompt": "Customer: The product arrived damaged. What next?\nAgent:",
+      "expected": "I am sorry the item arrived damaged. Please send a photo of the damage and your order number so we can send a replacement at no cost.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "I am sorry the item arrived damaged. Please send a photo of the damage and your order number so we can send a replacement at no cost.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 27,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 9
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "returns"
+      }
+    },
+    {
+      "item_id": "cs-010",
+      "task": "qa",
+      "prompt": "Customer: Can I cancel my subscription?\nAgent:",
+      "expected": "Yes. You can cancel anytime from Account > Subscriptions, or I can cancel it for you if you confirm the email on the account.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes. You can cancel anytime from Account > Subscriptions, or I can cancel it for you if you confirm the email on the account.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 7,
+          "completion_tokens": 23,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 10
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "account"
+      }
+    },
+    {
+      "item_id": "cs-011",
+      "task": "qa",
+      "prompt": "Customer: When will I receive my refund?\nAgent:",
+      "expected": "Refunds are typically processed in 5-10 business days depending on your bank after we receive the returned item.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Refunds are typically processed in 5-10 business days depending on your bank after we receive the returned item.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 19,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 11
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "billing"
+      }
+    },
+    {
+      "item_id": "cs-012",
+      "task": "qa",
+      "prompt": "Customer: Is there a warranty on electronics?\nAgent:",
+      "expected": "Yes, electronics include a 12-month manufacturer warranty covering defects in materials and workmanship.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes, electronics include a 12-month manufacturer warranty covering defects in materials and workmanship.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 14,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 12
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "product"
+      }
+    },
+    {
+      "item_id": "cs-013",
+      "task": "qa",
+      "prompt": "Customer: How do I update the email on my account?\nAgent:",
+      "expected": "Sign in, open Account Settings, edit the email field, and confirm the change with the verification link sent to the new address.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Sign in, open Account Settings, edit the email field, and confirm the change with the verification link sent to the new address.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 22,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 13
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "account"
+      }
+    },
+    {
+      "item_id": "cs-014",
+      "task": "qa",
+      "prompt": "Customer: Do you offer gift wrapping?\nAgent:",
+      "expected": "Yes, gift wrapping is available at checkout for a small fee. You can also add a personalized note.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes, gift wrapping is available at checkout for a small fee. You can also add a personalized note.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 7,
+          "completion_tokens": 18,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 14
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "product"
+      }
+    },
+    {
+      "item_id": "cs-015",
+      "task": "qa",
+      "prompt": "Customer: My promo said free shipping but I was charged.\nAgent:",
+      "expected": "I am sorry about that. Share your order number and I will refund the shipping fee if the promotion applied to your order.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "I am sorry about that. Share your order number and I will refund the shipping fee if the promotion applied to your order.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 23,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 15
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "billing"
+      }
+    },
+    {
+      "item_id": "cs-016",
+      "task": "qa",
+      "prompt": "Customer: Can I exchange an item for a different size?\nAgent:",
+      "expected": "Yes. Start a return for the original size and place a new order for the size you need, or I can arrange an exchange if stock is available.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Yes. Start a return for the original size and place a new order for the size you need, or I can arrange an exchange if stock is available.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 28,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 16
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "returns"
+      }
+    },
+    {
+      "item_id": "cs-017",
+      "task": "qa",
+      "prompt": "Customer: What payment methods do you accept?\nAgent:",
+      "expected": "We accept major credit cards, PayPal, Apple Pay, and Google Pay. Available options appear at checkout.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "We accept major credit cards, PayPal, Apple Pay, and Google Pay. Available options appear at checkout.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 16,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 17
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "billing"
+      }
+    },
+    {
+      "item_id": "cs-018",
+      "task": "qa",
+      "prompt": "Customer: The website keeps logging me out.\nAgent:",
+      "expected": "Please try clearing cookies or using a private window. If the issue continues, tell me your browser and I will escalate to engineering.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Please try clearing cookies or using a private window. If the issue continues, tell me your browser and I will escalate to engineering.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 8,
+          "completion_tokens": 23,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 18
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "account"
+      }
+    },
+    {
+      "item_id": "cs-019",
+      "task": "qa",
+      "prompt": "Customer: Can I schedule a delivery for a specific day?\nAgent:",
+      "expected": "Scheduled delivery is available in select regions at checkout. Share your zip code and I can confirm availability.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "Scheduled delivery is available in select regions at checkout. Share your zip code and I can confirm availability.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 11,
+          "completion_tokens": 18,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 19
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "shipping"
+      }
+    },
+    {
+      "item_id": "cs-020",
+      "task": "qa",
+      "prompt": "Customer: How do I contact a human agent?\nAgent:",
+      "expected": "You are connected with support now. For phone support, call the number listed on our Contact page during business hours.",
+      "samples": [
+        {
+          "sample_index": 0,
+          "output": "You are connected with support now. For phone support, call the number listed on our Contact page during business hours.",
+          "latency_ms": 1.0,
+          "prompt_tokens": 9,
+          "completion_tokens": 20,
+          "model_name": "mock-v1",
+          "metadata": {
+            "seed": 42,
+            "call_index": 20
+          }
+        }
+      ],
+      "context": null,
+      "metadata": {
+        "category": "account"
+      }
+    }
+  ],
+  "created_at": "2026-12-06T05:00:46.715733+00:00",
+  "config": {
+    "provider": "mock",
+    "seed": 42,
+    "temperature": 0.0,
+    "dataset_path": "data/golden/customer_support_qa.jsonl"
+  },
+  "metrics": {
+    "aggregates": {
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "rouge_l": 1.0,
+      "semantic_similarity": 1.0
+    },
+    "latency": {
+      "count": 20,
+      "mean_ms": 1.0,
+      "median_ms": 1.0,
+      "p95_ms": 1.0,
+      "max_ms": 1.0
+    },
+    "cost": {
+      "prompt_tokens": 180,
+      "completion_tokens": 421,
+      "total_tokens": 601,
+      "cost_usd": 0.00027959999999999997,
+      "prompt_rate_per_1k": 0.00015,
+      "completion_rate_per_1k": 0.0006
+    },
+    "items": [
+      {
+        "item_id": "cs-001",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-002",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-003",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-004",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-005",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-006",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-007",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-008",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-009",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-010",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-011",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-012",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-013",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-014",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-015",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-016",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-017",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-018",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-019",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      },
+      {
+        "item_id": "cs-020",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "rouge_l": 1.0,
+        "semantic_similarity": 1.0
+      }
+    ]
+  }
+}

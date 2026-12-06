@@ -81,3 +81,60 @@ def test_cli_safety(tmp_path: Path) -> None:
     assert result.exit_code == 0, result.output
     assert out.exists()
     assert "injection_pass_rate=" in result.output
+
+
+def test_cli_compare_and_report(tmp_path: Path) -> None:
+    runner = CliRunner()
+    results = tmp_path / "results.json"
+    run = runner.invoke(
+        main,
+        [
+            "run",
+            "--dataset",
+            str(ROOT / "data" / "golden" / "support_bundle.yaml"),
+            "--provider",
+            "mock",
+            "--output",
+            str(results),
+        ],
+    )
+    assert run.exit_code == 0, run.output
+
+    regression = tmp_path / "regression.json"
+    compare = runner.invoke(
+        main,
+        [
+            "compare",
+            "--baseline",
+            str(results),
+            "--candidate",
+            str(results),
+            "--n-boot",
+            "100",
+            "--output",
+            str(regression),
+            "--fail-on-regression",
+        ],
+    )
+    assert compare.exit_code == 0, compare.output
+
+    report_dir = tmp_path / "report"
+    history = tmp_path / "history.jsonl"
+    report = runner.invoke(
+        main,
+        [
+            "report",
+            "--results",
+            str(results),
+            "--comparison",
+            str(regression),
+            "--history",
+            str(history),
+            "--output-dir",
+            str(report_dir),
+            "--write-history",
+        ],
+    )
+    assert report.exit_code == 0, report.output
+    assert (report_dir / "report.md").exists()
+    assert history.exists()
