@@ -41,3 +41,23 @@ def test_cli_version() -> None:
     result = runner.invoke(main, ["--version"])
     assert result.exit_code == 0
     assert "0.1.0" in result.output
+
+
+def test_cli_calibrate_judge(tmp_path: Path) -> None:
+    out = tmp_path / "calibration.json"
+    runner = CliRunner()
+    result = runner.invoke(
+        main,
+        [
+            "calibrate-judge",
+            "--labels",
+            str(ROOT / "data" / "judge" / "human_labels.jsonl"),
+            "--seed",
+            "42",
+            "--output",
+            str(out),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert out.exists()
+    assert "kappa=" in result.output

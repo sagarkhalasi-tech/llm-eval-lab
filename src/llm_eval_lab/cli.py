@@ -1,12 +1,14 @@
-"""CLI entrypoint: ``llm-eval run``."""
+"""CLI entrypoint: ``llm-eval run`` / ``llm-eval calibrate-judge``."""
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import click
 
 from llm_eval_lab import __version__
+from llm_eval_lab.judge.calibration import calibrate_judge
 from llm_eval_lab.metrics.scoring import score_run
 from llm_eval_lab.runner import run_eval_from_path
 
@@ -97,6 +99,36 @@ def run_command(
             "metrics: "
             + ", ".join(f"{name}={value:.3f}" for name, value in sorted(aggregates.items()))
         )
+
+
+@main.command("calibrate-judge")
+@click.option(
+    "--labels",
+    "labels_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    help="JSONL human-labelled judge calibration set.",
+)
+@click.option("--seed", type=int, default=42, show_default=True)
+@click.option(
+    "--output",
+    "output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=Path("artifacts/judge_calibration.json"),
+    show_default=True,
+)
+def calibrate_command(labels_path: Path, seed: int, output_path: Path) -> None:
+    """Calibrate the mock judge against human labels (kappa + position bias)."""
+    report = calibrate_judge(labels_path, seed=seed)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as handle:
+        json.dump(report.to_dict(), handle, indent=2)
+        handle.write("\n")
+    click.echo(
+        f"kappa={report.agreement.kappa:.3f} "
+        f"position_flip_rate={report.position_bias.flip_rate:.3f} "
+        f"-> {output_path}"
+    )
 
 
 if __name__ == "__main__":  # pragma: no cover
