@@ -41,7 +41,7 @@ jobs:
         run: mypy src
 
       - name: Unit tests
-        run: pytest --cov=llm_eval_lab --cov-report=term-missing
+        run: pytest --cov=llm_eval_lab --cov-report=term-missing --cov-report=xml
 
       - name: Eval run (offline mock)
         run: |
@@ -68,7 +68,28 @@ jobs:
             --seed 42 \
             --output artifacts/safety_report.json
 
+      - name: Regression gate
+        run: |
+          llm-eval compare \
+            --baseline data/baselines/customer_support_baseline.json \
+            --candidate artifacts/eval_results.json \
+            --n-boot 500 \
+            --seed 42 \
+            --output artifacts/regression.json \
+            --fail-on-regression
+
+      - name: Publish report
+        if: always()
+        run: |
+          llm-eval report \
+            --results artifacts/eval_results.json \
+            --comparison artifacts/regression.json \
+            --history artifacts/eval_history.jsonl \
+            --output-dir artifacts/report \
+            --write-history
+
       - name: Upload eval artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-results

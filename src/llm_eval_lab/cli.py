@@ -1,8 +1,10 @@
-"""CLI entrypoint: ``llm-eval run`` / ``llm-eval calibrate-judge``."""
+"""CLI entrypoint for eval, judge, safety, compare, and report commands."""
 
 from __future__ import annotations
 
 import json
+import os
+import sys
 from pathlib import Path
 
 import click
@@ -10,6 +12,15 @@ import click
 from llm_eval_lab import __version__
 from llm_eval_lab.judge.calibration import calibrate_judge
 from llm_eval_lab.metrics.scoring import score_run
+from llm_eval_lab.regression.compare import (
+    ComparisonResult,
+    MetricComparison,
+    compare_runs,
+    gate_failed,
+)
+from llm_eval_lab.regression.history import append_history, load_history
+from llm_eval_lab.reporting.render import write_reports
+from llm_eval_lab.results import EvalRunResult
 from llm_eval_lab.runner import run_eval_from_path
 from llm_eval_lab.safety.suite import run_safety_suite
 
@@ -171,6 +182,129 @@ def safety_command(
         f"mean_groundedness={report.groundedness['mean_groundedness']:.3f} "
         f"-> {output_path}"
     )
+
+
+@main.command("compare")
+@click.option(
+    "--baseline",
+    "baseline_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+)
+@click.option(
+    "--candidate",
+    "candidate_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+)
+@click.option("--n-boot", type=int, default=1000, show_default=True)
+@click.option("--seed", type=int, default=42, show_default=True)
+@click.option(
+    "--output",
+    "output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=Path("artifacts/regression.json"),
+    show_default=True,
+)
+@click.option(
+    "--fail-on-regression/--no-fail-on-regression",
+    default=True,
+    show_default=True,
+    help="Exit non-zero when bootstrap CI shows a significant regression.",
+)
+def compare_command(
+    baseline_path: Path,
+    candidate_path: Path,
+    n_boot: int,
+    seed: int,
+    output_path: Path,
+    fail_on_regression: bool,
+) -> None:
+    """Compare candidate vs baseline with bootstrap confidence intervals."""
+    baseline = EvalRunResult.load(baseline_path)
+    candidate = EvalRunResult.load(candidate_path)
+    comparison = compare_runs(baseline, candidate, n_boot=n_boot, seed=seed)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as handle:
+        json.dump(comparison.to_dict(), handle, indent=2)
+        handle.write("\n")
+    click.echo(
+        f"failed={comparison.failed} "
+        f"regressed={comparison.threshold_metrics or []} -> {output_path}"
+    )
+    if fail_on_regression and gate_failed(comparison):
+        sys.exit(1)
+
+
+@main.command("report")
+@click.option(
+    "--results",
+    "results_path",
+    required=True,
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+)
+@click.option(
+    "--comparison",
+    "comparison_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+)
+@click.option(
+    "--history",
+    "history_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=Path("artifacts/eval_history.jsonl"),
+    show_default=True,
+)
+@click.option(
+    "--output-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=Path("artifacts/report"),
+    show_default=True,
+)
+@click.option(
+    "--write-history/--no-write-history",
+    "write_history",
+    default=True,
+    show_default=True,
+)
+def report_command(
+    results_path: Path,
+    comparison_path: Path | None,
+    history_path: Path,
+    output_dir: Path,
+    write_history: bool,
+) -> None:
+    """Write Markdown/HTML reports and optionally append trend history."""
+    result = EvalRunResult.load(results_path)
+    if not result.metrics:
+        result.metrics = score_run(result)
+
+    comparison = None
+    if comparison_path is not None:
+        raw = json.loads(comparison_path.read_text(encoding="utf-8"))
+        comparison = ComparisonResult(
+            failed=bool(raw.get("failed")),
+            threshold_metrics=list(raw.get("threshold_metrics") or []),
+            metrics=[MetricComparison(**row) for row in raw.get("metrics") or []],
+        )
+
+    if write_history:
+        append_history(
+            history_path,
+            run_id=result.run_id,
+            model_name=result.model_name,
+            metrics=dict(result.metrics.get("aggregates") or {}),
+        )
+
+    history = load_history(history_path)
+    paths = write_reports(result, output_dir, comparison=comparison, history=history)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with Path(summary_path).open("a", encoding="utf-8") as handle:
+            handle.write(paths["markdown"].read_text(encoding="utf-8"))
+            handle.write("\n")
+    click.echo(f"Wrote {paths['markdown']} and {paths['html']}")
 
 
 if __name__ == "__main__":  # pragma: no cover
