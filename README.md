@@ -37,10 +37,23 @@ llm-eval run --dataset data/golden/summarization.jsonl --provider openai
 | YAML/JSONL golden datasets (~30 items) | ✅ |
 | Runner + `llm-eval run` CLI | ✅ |
 | CI: ruff, mypy, pytest, offline eval | ✅ |
-| Metrics library | upcoming |
+| Metrics library (EM, F1, ROUGE-L, TF-IDF, schema, latency, cost) | ✅ |
 | LLM-as-judge + calibration | upcoming |
 | Safety / robustness evals | upcoming |
 | Regression gates + HTML reports | upcoming |
+
+## Metrics
+
+Offline, dependency-light scorers in `llm_eval_lab.metrics`:
+
+- Exact match (normalized)
+- Token F1
+- ROUGE-L
+- Semantic similarity (TF-IDF cosine)
+- JSON / JSON-Schema validity
+- Latency stats + estimated token cost
+
+`llm-eval run` attaches aggregate metrics to the JSON result artifact.
 
 ## Layout
 

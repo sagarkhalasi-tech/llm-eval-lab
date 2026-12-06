@@ -7,6 +7,7 @@ from pathlib import Path
 import click
 
 from llm_eval_lab import __version__
+from llm_eval_lab.metrics.scoring import score_run
 from llm_eval_lab.runner import run_eval_from_path
 
 
@@ -81,13 +82,21 @@ def run_command(
         samples_per_item=samples_per_item,
         temperature=temperature,
         seed=seed,
-        output_path=output_path,
+        output_path=None,
         openai_model=openai_model,
     )
+    result.metrics = score_run(result)
+    result.save(output_path)
+    aggregates = result.metrics.get("aggregates", {})
     click.echo(
         f"Wrote {result.total_items} items / {result.total_samples} samples "
         f"to {output_path} (model={result.model_name})"
     )
+    if aggregates:
+        click.echo(
+            "metrics: "
+            + ", ".join(f"{name}={value:.3f}" for name, value in sorted(aggregates.items()))
+        )
 
 
 if __name__ == "__main__":  # pragma: no cover
