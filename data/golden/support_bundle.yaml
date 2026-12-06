@@ -1,0 +1,26 @@
+task: qa
+items:
+  - id: yaml-001
+    task: qa
+    prompt: |
+      Customer: I need an invoice for last month's purchase.
+      Agent:
+    expected: I can email a PDF invoice. Please confirm the order number or the billing email on the account.
+    metadata:
+      category: billing
+  - id: yaml-002
+    task: qa
+    prompt: |
+      Customer: Does the backpack come in navy blue?
+      Agent:
+    expected: Yes, the backpack is available in navy blue as well as black and olive. Stock depends on size.
+    metadata:
+      category: product
+  - id: yaml-003
+    task: summarization
+    prompt: >
+      Summarize: The evaluation harness stores per-sample latency and token counts so teams can
+      track quality alongside cost and speed in the same run artifact.
+    expected: >
+      The harness records per-sample latency and token counts so quality, cost, and speed are
+      tracked in one run artifact.
